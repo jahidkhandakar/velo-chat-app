@@ -1,0 +1,114 @@
+# ============================================
+# VELO CHAT APP - GITIGNORE
+# ============================================
+
+# ==================== BACKEND ====================
+
+# Node.js
+backend/node_modules/
+backend/package-lock.json
+
+# Environment variables (NEVER commit these!)
+backend/.env
+backend/.env.local
+backend/.env.production
+backend/.env.*.local
+
+# Logs
+backend/logs/
+backend/*.log
+backend/npm-debug.log*
+backend/yarn-debug.log*
+backend/yarn-error.log*
+
+# Testing
+backend/coverage/
+backend/.nyc_output/
+
+# Build
+backend/dist/
+backend/build/
+
+# Uploads (user-uploaded files)
+backend/uploads/
+backend/public/uploads/
+
+# ==================== FRONTEND (Flutter) ====================
+
+# Flutter/Dart
+frontend/.dart_tool/
+frontend/.flutter-plugins
+frontend/.flutter-plugins-dependencies
+frontend/.packages
+frontend/.pub-cache/
+frontend/.pub/
+frontend/build/
+frontend/flutter_*.png
+frontend/linked_*.ds
+frontend/unlinked.ds
+frontend/unlinked_spec.ds
+
+# Flutter generated files
+frontend/*.g.dart
+frontend/*.freezed.dart
+frontend/*.gr.dart
+
+# iOS
+frontend/ios/Flutter/Flutter.framework
+frontend/ios/Flutter/Flutter.podspec
+frontend/ios/Flutter/Generated.xcconfig
+frontend/ios/Pods/
+frontend/ios/.symlinks/
+
+# Android
+frontend/android/app/debug
+frontend/android/app/profile
+frontend/android/app/release
+frontend/android/.gradle
+frontend/android/captures/
+frontend/android/local.properties
+frontend/android/key.properties
+frontend/android/.cxx/
+frontend/android/app/google-services.json
+
+# ==================== IDE & EDITORS ====================
+
+# VS Code
+.vscode/
+*.code-workspace
+
+# IntelliJ IDEA / Android Studio
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# ==================== OS SPECIFIC ====================
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Windows
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Linux
+*~
+.directory
+
+# ==================== OTHER ====================
+
+# Temporary files
+*.tmp
+*.temp
+*.swp
+*.swo
+
+# Secrets & Keys
+*.pem
+*.key
+*.cert
+secrets/
