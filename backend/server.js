@@ -36,10 +36,10 @@ app.use(express.json());                      // Parse JSON bodies (so we can re
 app.use(express.urlencoded({ extended: true })); // Parse URL-encoded bodies
 
 // ============================================
-// 4. BASIC ROUTE (Test endpoint)
+// 4. ROUTES
 // ============================================
-// Like a GET endpoint in REST API
-// Visit http://localhost:3000/ to see this
+
+// Basic route (Test endpoint)
 app.get('/', (req, res) => {
   res.json({ 
     message: 'Velo Chat API is running! 🚀',
@@ -47,19 +47,41 @@ app.get('/', (req, res) => {
   });
 });
 
+// Import and use test routes (for learning/testing)
+const testRoutes = require('./routes/test.routes');
+app.use('/api/test', testRoutes);
+
 // ============================================
-// 5. MONGODB CONNECTION
+// 5. MONGODB CONNECTION (WITH BETTER OPTIONS)
 // ============================================
-// Replace this with your MongoDB Atlas connection string
 const MONGODB_URI = process.env.MONGODB_URI || 'mongodb://localhost:27017/velo-chat';
 
-mongoose.connect(MONGODB_URI)
+// Enhanced connection options to handle network issues
+const mongooseOptions = {
+  serverSelectionTimeoutMS: 30000,  // Increase timeout to 30 seconds
+  socketTimeoutMS: 45000,           // Socket timeout
+  family: 4                         // Use IPv4, skip trying IPv6
+};
+
+mongoose.connect(MONGODB_URI, mongooseOptions)
   .then(() => {
-    console.log('✅ Connected to MongoDB!');
+    console.log('✅ Connected to MongoDB Atlas!');
+    console.log('📊 Database:', mongoose.connection.db.databaseName);
   })
   .catch((error) => {
-    console.error('❌ MongoDB connection error:', error);
+    console.error('❌ MongoDB connection error:', error.message);
+    console.error('💡 Make sure your IP is whitelisted in MongoDB Atlas Network Access');
+    console.error('💡 Check if your firewall is blocking Node.js');
   });
+
+// Handle connection events
+mongoose.connection.on('disconnected', () => {
+  console.log('⚠️ MongoDB disconnected');
+});
+
+mongoose.connection.on('error', (err) => {
+  console.error('❌ MongoDB error:', err.message);
+});
 
 // ============================================
 // 6. SOCKET.IO - REAL-TIME CONNECTIONS
