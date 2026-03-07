@@ -1,5 +1,5 @@
 // ============================================
-// USER MODEL - Database Schema
+//* USER MODEL - Database Schema
 // ============================================
 // This defines what a User looks like in our database
 // Think of it like a Dart class with validation rules
@@ -8,7 +8,7 @@ const mongoose = require('mongoose');
 const bcrypt = require('bcryptjs');
 
 // ============================================
-// USER SCHEMA DEFINITION
+//* USER SCHEMA DEFINITION
 // ============================================
 const userSchema = new mongoose.Schema({
   
@@ -69,7 +69,7 @@ const userSchema = new mongoose.Schema({
 });
 
 // ============================================
-// MIDDLEWARE: Hash password before saving
+//* MIDDLEWARE: Hash password before saving
 // ============================================
 // This runs BEFORE saving a user to database
 // "pre" = before, "save" = the save operation
@@ -94,7 +94,7 @@ userSchema.pre('save', async function(next) {
 });
 
 // ============================================
-// METHODS: Compare password for login
+//* METHODS: Compare password for login
 // ============================================
 // Custom method to check if entered password matches hashed password
 // Usage: user.comparePassword('password123')
@@ -109,7 +109,7 @@ userSchema.methods.comparePassword = async function(candidatePassword) {
 };
 
 // ============================================
-// METHODS: Remove sensitive data when converting to JSON
+//* METHODS: Remove sensitive data when converting to JSON
 // ============================================
 // When we send user data to frontend, we don't want to send password!
 
@@ -120,7 +120,7 @@ userSchema.methods.toJSON = function() {
 };
 
 // ============================================
-// CREATE AND EXPORT MODEL
+//* CREATE AND EXPORT MODEL
 // ============================================
 // 'User' = model name
 // userSchema = the schema we defined above
